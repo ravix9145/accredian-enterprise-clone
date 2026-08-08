@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Design tokens — Accredian Enterprise (original interpretation)
+   Palette: deep academic navy + credential gold, cool paper surface.
+   Type: serif display (credential/ledger feel), neutral sans body,
+   monospace for data/stat readouts (nods to the "live analytics"
+   positioning of the reference brand).
+------------------------------------------------------------------- */
+:root {
+  --background: #ffffff;
+  --foreground: #12162b;
+
+  /* Brand */
+  --color-navy-950: #0a0f2c;
+  --color-navy-900: #0f1638;
+  --color-navy-800: #161f4a;
+  --color-navy-700: #1f2b63;
+  --color-navy-600: #293780;
+  --color-navy-500: #38499e;
+
+  --color-gold-600: #a97f26;
+  --color-gold-500: #c89b3c;
+  --color-gold-400: #d9af57;
+  --color-gold-300: #e8cb8a;
+
+  --color-paper: #f5f6f9;
+  --color-paper-dim: #ebedf3;
+  --color-ink: #12162b;
+  --color-slate: #5b6178;
+  --color-slate-400: #8a90a6;
+  --color-line: #e1e3ec;
+  --color-line-dark: rgba(255, 255, 255, 0.12);
+
+  --color-success: #2f9e6e;
+  --color-success-bg: #e9f7f0;
+  --color-error: #c9432f;
+  --color-error-bg: #fbebe8;
+
+  /* Type stacks — system-first, no external font fetches */
+  --font-display: "Fraunces", "Iowan Old Style", "Palatino Linotype", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-navy-950: var(--color-navy-950);
+  --color-navy-900: var(--color-navy-900);
+  --color-navy-800: var(--color-navy-800);
+  --color-navy-700: var(--color-navy-700);
+  --color-navy-600: var(--color-navy-600);
+  --color-navy-500: var(--color-navy-500);
+
+  --color-gold-600: var(--color-gold-600);
+  --color-gold-500: var(--color-gold-500);
+  --color-gold-400: var(--color-gold-400);
+  --color-gold-300: var(--color-gold-300);
+
+  --color-paper: var(--color-paper);
+  --color-paper-dim: var(--color-paper-dim);
+  --color-ink: var(--color-ink);
+  --color-slate: var(--color-slate);
+  --color-slate-400: var(--color-slate-400);
+  --color-line: var(--color-line);
+
+  --color-success: var(--color-success);
+  --color-success-bg: var(--color-success-bg);
+  --color-error: var(--color-error);
+  --color-error-bg: var(--color-error-bg);
+
+  --font-display: var(--font-display);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+}
+
+* {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+}
+
+/* Visible keyboard focus ring across the site */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--color-gold-500);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Ledger hairline rows used by the stats strip */
+.ledger-row + .ledger-row {
+  border-top: 1px solid var(--color-line);
+}
+@media (min-width: 768px) {
+  .ledger-row + .ledger-row {
+    border-top: none;
+    border-left: 1px solid var(--color-line);
+  }
+}
+
+/* Tabular numerals for stat / data readouts */
+.tabular {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+/* Fade/slide-in on scroll — respects reduced motion above */
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  animation: reveal 0.7s ease-out forwards;
+}
+@keyframes reveal {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
